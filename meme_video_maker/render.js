@@ -76,7 +76,7 @@ if (kare !== null) {
 // ---- ses: dalga sesi + her sahne başında yumuşak "tık" + rota sahnesinde gemi düdüğü ----
 let bas = 0;
 const baslar = meta.sahneler.map(s => { const b = bas; bas += s.sure; return { b, s }; });
-const tiklar = baslar.slice(1).map(({ b }) => `between(t,${b},${b + 0.12})*exp(-(t-${b})*45)*sin(2*PI*720*(t-${b}))*0.22`).join('+');
+const tiklar = baslar.slice(1).map(({ b }) => `between(t,${b},${b + 0.12})*exp(-max(0,t-${b})*45)*sin(2*PI*720*(t-${b}))*0.22`).join('+');
 const rota = baslar.find(({ s }) => (s.olaylar || []).includes('rota'));
 const duduk = rota
   ? `+between(t,${rota.b + 0.3},${rota.b + 1.9})*min(1,(t-${rota.b + 0.3})*8)*min(1,(${rota.b + 1.9}-t)*4)*(0.32*sin(2*PI*110*t)+0.2*sin(2*PI*165*t)+0.08*sin(2*PI*220*t))`
