@@ -1,0 +1,16 @@
+{
+  "name": "meme-video-maker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Low-poly 3D meme videoları: senaryo JSON'dan dikey MP4 üretir",
+  "type": "module",
+  "scripts": {
+    "render": "node render.js",
+    "onizleme": "node render.js --canli"
+  },
+  "dependencies": {
+    "@fontsource/eb-garamond": "^5.0.0",
+    "@fontsource/inter": "^5.0.0",
+    "three": "^0.170.0"
+  }
+}

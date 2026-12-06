@@ -1,0 +1,81 @@
+{
+  "baslik": "Issız adada mahsur kaldık. Ateş yakmadık, çay demledik.",
+  "aciklama": "Issız adada mahsur kaldık. Ateş yakmadık, önce gölgeye geçtik. Çaydanlık cepteydi zaten. Gerisini gemi halletti. ☕🚢 #çay #hayattakalma #meme",
+  "fps": 30,
+  "son_bekleme": 0.6,
+  "sahneler": [
+    {
+      "sure": 2.6,
+      "yazi": "Issız bir *adaya* düştünüz.",
+      "kart": { "etiket": "KONUM", "deger": "?", "alt": "bilinmiyor", "renk": "gri" },
+      "plan": "genis_hava",
+      "olaylar": ["acilis"]
+    },
+    {
+      "sure": 2.6,
+      "yazi": "Herkes *ateş yakın, duman yapın* der.",
+      "plan": "orta_on",
+      "olaylar": ["dusunme"]
+    },
+    {
+      "sure": 1.6,
+      "yazi": "Yakmayın.",
+      "plan": "yakin_yuz",
+      "olaylar": ["ciddi"]
+    },
+    {
+      "sure": 2.6,
+      "yazi": "Önce *gölge* bulun.",
+      "kart": { "etiket": "SICAKLIK", "deger": "41°C", "alt": "güneşte", "renk": "kirmizi" },
+      "plan": "alcak_aci",
+      "olaylar": ["golgeye_yuru"]
+    },
+    {
+      "sure": 2.6,
+      "yazi": "Cebinizden *çaydanlığı* çıkarın.",
+      "kart": { "etiket": "CEP", "deger": "2 katlı", "alt": "çaydanlık", "renk": "gri" },
+      "plan": "orta_yakin",
+      "olaylar": ["caydanlik_cikar"]
+    },
+    {
+      "sure": 2.8,
+      "yazi": "Deniz suyuyla değil. *Hindistan cevizi* suyuyla.",
+      "kart": { "etiket": "SU", "deger": "tuzsuz", "alt": "hindistan cevizi", "renk": "gri" },
+      "plan": "hindistan",
+      "olaylar": ["hindistan_cevizi"]
+    },
+    {
+      "sure": 2.4,
+      "yazi": "Güneşe koyun. *41 derece* yeter.",
+      "kart": { "etiket": "SICAKLIK", "deger": "41°C", "alt": "demlemeye yeter", "renk": "kirmizi" },
+      "plan": "caydanlik_yakin",
+      "olaylar": ["gunese_koy"]
+    },
+    {
+      "sure": 2.6,
+      "yazi": "Çay kokusu denizde *kilometrelerce* gider.",
+      "plan": "koku_takip",
+      "olaylar": ["koku"]
+    },
+    {
+      "sure": 2.6,
+      "yazi": "Bir gemi *rotasını* değiştirdi.",
+      "kart": { "etiket": "ROTA", "deger": "değişti", "alt": "kokuya doğru", "renk": "kirmizi" },
+      "plan": "gemi_genis",
+      "olaylar": ["rota"]
+    },
+    {
+      "sure": 2.6,
+      "yazi": "Kaptan bir bardak *istedi*.",
+      "plan": "gemi_yakin",
+      "olaylar": ["kaptan"]
+    },
+    {
+      "sure": 2.8,
+      "yazi": "Tebrikler.",
+      "kart": { "etiket": "DURUM", "deger": "kurtuldu", "alt": "çay: demli", "renk": "kirmizi" },
+      "plan": "final",
+      "olaylar": ["final"]
+    }
+  ]
+}

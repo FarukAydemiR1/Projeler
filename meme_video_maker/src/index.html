@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Meme Video</title>
+<link rel="stylesheet" href="/node_modules/@fontsource/eb-garamond/500.css">
+<link rel="stylesheet" href="/node_modules/@fontsource/eb-garamond/500-italic.css">
+<link rel="stylesheet" href="/node_modules/@fontsource/inter/600.css">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  /* Sahne her zaman 9:16; ekran ne olursa olsun ortalanır */
+  #sahne {
+    position: absolute; left: 50%; top: 50%;
+    width: 540px; height: 960px; transform-origin: 0 0;
+    background: linear-gradient(#4fa6e3 0%, #8fd0f2 45%, #d6f1fb 62%, #d6f1fb 100%);
+    overflow: hidden;
+  }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #vinyet {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(10,25,45,.38) 100%);
+  }
+  #yazi {
+    position: absolute; left: 7%; right: 7%; top: 53%;
+    font-family: 'EB Garamond', serif; font-weight: 500;
+    font-size: 33px; line-height: 1.12; text-align: center; color: #fff;
+    text-shadow: 0 2px 3px rgba(0,0,0,.55), 0 0 18px rgba(0,0,0,.35);
+    letter-spacing: .2px;
+  }
+  #yazi em { font-style: italic; color: #fff8e6; }
+  #kart {
+    position: absolute; left: 4px; top: 56px; width: 172px; height: 116px;
+    border-radius: 9px; box-sizing: border-box; padding: 11px 15px;
+    color: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+    backdrop-filter: blur(2px);
+  }
+  #kart.kirmizi { background: rgba(150, 38, 72, .86); }
+  #kart.gri { background: rgba(92, 104, 128, .72); }
+  #kart .etiket { font-family: 'Inter', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 2px; }
+  #kart .deger { font-family: 'EB Garamond', serif; font-weight: 500; font-size: 40px; line-height: 1.05; margin-top: 3px; white-space: nowrap; }
+  #kart .alt { font-family: 'EB Garamond', serif; font-style: italic; font-size: 16px; margin-top: 2px; }
+</style>
+<script type="importmap">
+  { "imports": { "three": "/node_modules/three/build/three.module.js" } }
+</script>
+</head>
+<body>
+<div id="sahne">
+  <div id="vinyet"></div>
+  <div id="yazi"></div>
+  <div id="kart"><div class="etiket"></div><div class="deger"></div><div class="alt"></div></div>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
