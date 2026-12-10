@@ -73,19 +73,43 @@ if (kare !== null) {
   process.exit(0);
 }
 
-// ---- ses: dalga sesi + her sahne başında yumuşak "tık" + rota sahnesinde gemi düdüğü ----
+// ---- ses: kodla üretilir. Ortam sesi (senaryo.ambiyans) + her sahne geçişinde "tık"
+// + sahnelerin "ses" alanındaki efektler (duduk, kukreme, zar, tada, utanc) ----
+const zarf = (a, d, giris = 8, cikis = 4) =>
+  `between(t,${a},${a + d})*min(1,max(0,t-${a})*${giris})*min(1,max(0,${a + d}-t)*${cikis})`;
+const tik = (c, f, g) => `between(t,${c},${c + 0.12})*exp(-max(0,t-${c})*45)*sin(2*PI*${f}*(t-${c}))*${g}`;
+const EFEKT = {
+  duduk: b => `${zarf(b + 0.3, 1.6)}*(0.32*sin(2*PI*110*t)+0.2*sin(2*PI*165*t)+0.08*sin(2*PI*220*t))`,
+  kukreme: b => `${zarf(b + 0.2, 1.4, 6, 3)}*(0.38*sin(2*PI*68*t+3*sin(2*PI*9*t))+0.22*sin(2*PI*102*t+2*sin(2*PI*13*t)))*(0.6+0.4*sin(2*PI*17*t))`,
+  zar: b => [0, 0.09, 0.19, 0.26, 0.35, 0.41].map((o, i) => tik(b + 0.15 + o, i % 2 ? 1500 : 2400, 0.3)).join('+'),
+  tada: b => `${zarf(b + 0.1, 0.16, 60, 20)}*0.25*sin(2*PI*523*t)+${zarf(b + 0.26, 0.7, 60, 2)}*0.28*(sin(2*PI*784*t)+0.3*sin(2*PI*1568*t))`,
+  utanc: b => [392, 370, 349].map((f, i) => `${zarf(b + 0.2 + i * 0.38, 0.34, 30, 12)}*0.22*(sin(2*PI*${f}*t)+0.35*sin(2*PI*${2 * f}*t))`).join('+') +
+    `+${zarf(b + 1.34, 1.0, 30, 2)}*0.22*(sin(2*PI*(330*t+1.2*sin(2*PI*6*t)))+0.35*sin(2*PI*(660*t+2.4*sin(2*PI*6*t))))`,
+};
+const AMBIYANS = {
+  dalga: `anoisesrc=color=brown:amplitude=0.25:sample_rate=44100:duration=${sure},lowpass=f=500,volume='0.22+0.12*sin(2*PI*t/5.5)':eval=frame`,
+  orman: `anoisesrc=color=pink:amplitude=0.06:sample_rate=44100:duration=${sure},lowpass=f=900,volume='0.5+0.3*sin(2*PI*t/7)':eval=frame`,
+};
+// ormanda ara ara kuş cıvıltısı
+const kuslar = meta.ambiyans === 'orman'
+  ? [1.1, 4.6, 9.3, 14.1, 19.7, 24.4].filter(c => c < sure - 1).map(c =>
+      [0, 0.16].map(o => `${zarf(c + o, 0.11, 60, 30)}*0.07*sin(2*PI*(3300*t+40*sin(2*PI*14*t)))`).join('+')).join('+')
+  : '';
+
 let bas = 0;
 const baslar = meta.sahneler.map(s => { const b = bas; bas += s.sure; return { b, s }; });
-const tiklar = baslar.slice(1).map(({ b }) => `between(t,${b},${b + 0.12})*exp(-max(0,t-${b})*45)*sin(2*PI*720*(t-${b}))*0.22`).join('+');
-const rota = baslar.find(({ s }) => (s.olaylar || []).includes('rota'));
-const duduk = rota
-  ? `+between(t,${rota.b + 0.3},${rota.b + 1.9})*min(1,(t-${rota.b + 0.3})*8)*min(1,(${rota.b + 1.9}-t)*4)*(0.32*sin(2*PI*110*t)+0.2*sin(2*PI*165*t)+0.08*sin(2*PI*220*t))`
-  : '';
+const parcalar = baslar.slice(1).map(({ b }) => tik(b, 720, 0.22));
+for (const { b, s } of baslar) {
+  for (const ad of [].concat(s.ses || [])) {
+    if (!EFEKT[ad]) { console.warn(`Bilinmeyen ses efekti: ${ad}`); continue; }
+    parcalar.push(EFEKT[ad](b));
+  }
+}
+if (kuslar) parcalar.push(kuslar);
 const sesFiltre =
-  `anoisesrc=color=brown:amplitude=0.25:sample_rate=44100:duration=${sure},lowpass=f=500,` +
-  `volume='0.22+0.12*sin(2*PI*t/5.5)':eval=frame[dalga];` +
-  `aevalsrc='${tiklar}${duduk}':s=44100:d=${sure}[efekt];` +
-  `[dalga][efekt]amix=inputs=2:normalize=0,afade=t=in:d=0.4,afade=t=out:st=${Math.max(0, sure - 0.6)}:d=0.6,alimiter=limit=0.9[ses]`;
+  `${AMBIYANS[meta.ambiyans] || AMBIYANS.dalga}[ortam];` +
+  `aevalsrc='${parcalar.join('+')}':s=44100:d=${sure}[efekt];` +
+  `[ortam][efekt]amix=inputs=2:normalize=0,afade=t=in:d=0.4,afade=t=out:st=${Math.max(0, sure - 0.6)}:d=0.6,alimiter=limit=0.9[ses]`;
 
 const ffmpeg = spawn('ffmpeg', [
   '-y', '-loglevel', 'error',

@@ -1,7 +1,6 @@
 // Senaryoyu yükler, zaman çizelgesini kurar ve her kareyi t (saniye) değerine göre
 // deterministik olarak çizer. Render modunda Playwright window.__meme.setTime(t) çağırır;
 // tarayıcıda açınca gerçek zamanlı oynar (tıkla: baştan başlat).
-import { Dunya } from './world.js';
 import { Katman } from './overlay.js';
 
 const W = 540, H = 960;
@@ -30,6 +29,7 @@ const olcekle = () => {
 olcekle();
 addEventListener('resize', olcekle);
 
+const { Dunya } = await import(`./dunyalar/${senaryo.dunya || 'ada'}.js`);
 const dunya = new Dunya(sahneEl, W, H, olaylar);
 const katman = new Katman(sahneEl);
 

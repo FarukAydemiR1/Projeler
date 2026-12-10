@@ -1,19 +1,13 @@
 // Sahne kurulumu + "yönetmen": senaryodaki olay adlarına göre karakter pozlarını,
 // aksesuarları ve kamera planlarını t'ye bağlı olarak hesaplar.
 import * as THREE from 'three';
-import { karakterYap, mat, parca } from './karakter.js';
+import { karakterYap, mat, parca } from '../karakter.js';
+import { TemelDunya, V, kirp, yumusak, cikisYavas, geriTep, lerp, vl } from '../temel.js';
 import {
   denizYap, adaYap, palmiyeYap, caydanlikYap, buharYap,
   hindistanCeviziYap, bardakYap, gemiYap, gunesYap,
-} from './aksesuar.js';
+} from '../aksesuar.js';
 
-const V = (x, y, z) => new THREE.Vector3(x, y, z);
-const kirp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
-const yumusak = x => { x = kirp(x); return x * x * (3 - 2 * x); };
-const cikisYavas = x => 1 - Math.pow(1 - kirp(x), 3);
-const geriTep = x => { x = kirp(x); const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
-const lerp = (a, b, k) => a + (b - a) * k;
-const vl = (a, b, k) => a.clone().lerp(b, k);
 
 // Sahne yerleşimi
 const C0 = V(2.4, 0, 2.0);      // açılışta karakter
@@ -22,31 +16,10 @@ const T = V(1.45, 0.36, 0.45);  // çaydanlığın konduğu kaya (taban yüksekl
 const GUNES_YON = V(-9, 14, 2).normalize();
 const GEMI_YOL = new THREE.CubicBezierCurve3(V(60, 0, -62), V(25, 0, -64), V(11, 0, -42), V(6.5, 0, -12));
 
-export class Dunya {
+export class Dunya extends TemelDunya {
   constructor(kok, W, H, olaylar) {
-    this.olaylar = olaylar;
-    const r = (this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }));
-    r.setPixelRatio(devicePixelRatio);
-    r.setSize(W, H, false);
-    r.shadowMap.enabled = true;
-    r.shadowMap.type = THREE.PCFSoftShadowMap;
-    r.toneMapping = THREE.ACESFilmicToneMapping;
-    r.toneMappingExposure = 1.05;
-    kok.insertBefore(r.domElement, kok.firstChild);
-
-    const sc = (this.sahne = new THREE.Scene());
-    sc.fog = new THREE.Fog(0xd6f1fb, 40, 150);
-    this.kamera = new THREE.PerspectiveCamera(42, W / H, 0.1, 400);
-
-    sc.add(new THREE.HemisphereLight(0xcfeaff, 0xe8d3a0, 1.5));
-    const gunes = new THREE.DirectionalLight(0xfff0d2, 2.6);
-    gunes.position.copy(GUNES_YON).multiplyScalar(30);
-    gunes.castShadow = true;
-    gunes.shadow.mapSize.set(2048, 2048);
-    Object.assign(gunes.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12, near: 1, far: 70 });
-    gunes.shadow.bias = -0.0008;
-    gunes.shadow.normalBias = 0.03;
-    sc.add(gunes);
+    super(kok, W, H, olaylar, { gunesYon: GUNES_YON });
+    const sc = this.sahne;
 
     this.gunesDisk = gunesYap();
     this.gunesDisk.position.copy(GUNES_YON).multiplyScalar(160);
@@ -100,14 +73,6 @@ export class Dunya {
     this._v = new THREE.Vector3();
   }
 
-  // olayın ilerlemesi: önce 0, sırasında 0..1, sonra 1
-  f(ad, t) {
-    const o = this.olaylar[ad];
-    if (!o) return 0;
-    return kirp((t - o.bas) / (o.son - o.bas));
-  }
-  var(ad, t) { const o = this.olaylar[ad]; return o && t >= o.bas; }
-
   gemiU(t) {
     if (!this.var('koku', t)) return -1;
     return lerp(0, 0.12, this.f('koku', t)) +
@@ -115,12 +80,7 @@ export class Dunya {
       lerp(0, 0.35, cikisYavas(this.f('kaptan', t)));
   }
 
-  elKonumu(kol) {
-    this.dayi.updateMatrixWorld(true);
-    return kol.el.getWorldPosition(new THREE.Vector3());
-  }
-
-  ciz(t, sahne, p) {
+  yonet(t, sahne, p) {
     const olay = (sahne.olaylar || [])[0];
     const d = this.dayi;
     this.deniz.guncelle(t);
@@ -205,7 +165,7 @@ export class Dunya {
     c.visible = this.var('caydanlik_cikar', t);
     c.rotation.set(0, 0, 0);
     if (olay === 'caydanlik_cikar') {
-      const el = this.elKonumu(d.kollar[1]);
+      const el = this.elKonumu(d, d.kollar[1]);
       d.updateMatrixWorld(true);
       const cep = d.localToWorld(V(0, 0.95, 0.7));
       const k = geriTep(p / 0.32);
@@ -221,7 +181,7 @@ export class Dunya {
     // Hindistan cevizi + akış
     this.ceviz.visible = this.akis.visible = olay === 'hindistan_cevizi';
     if (olay === 'hindistan_cevizi') {
-      const el = this.elKonumu(d.kollar[1]);
+      const el = this.elKonumu(d, d.kollar[1]);
       this.ceviz.position.copy(el);
       this.ceviz.rotation.set(0.4, 0, -1.5 - Math.sin(t * 2) * 0.1);
       const ust = c.localToWorld(V(0, 0.82, 0));
@@ -244,7 +204,7 @@ export class Dunya {
     // Bardaklar
     this.bardak.visible = olay === 'final';
     if (olay === 'final') {
-      this.bardak.position.copy(this.elKonumu(d.kollar[1]).add(V(0, 0.02, 0.05)));
+      this.bardak.position.copy(this.elKonumu(d, d.kollar[1]).add(V(0, 0.02, 0.05)));
     }
     this.kaptanBardak.visible = olay === 'final';
     if (olay === 'final') {
@@ -312,6 +272,5 @@ export class Dunya {
         bak(V(8, 6, 12), V(0, 1, 0));
     }
     this.gunesDisk.lookAt(kam.position);
-    this.renderer.render(this.sahne, kam);
   }
 }

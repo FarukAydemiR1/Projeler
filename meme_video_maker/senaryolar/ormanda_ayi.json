@@ -1,0 +1,87 @@
+{
+  "baslik": "Ormanda ayıyla karşılaştık. Kaçmadık, tavla açtık.",
+  "aciklama": "Ormanda ayıyla karşılaştık. Koşmadık, kendimizi büyük gösterdik. Olmadı. Tavlayı açtık. Üç oyun sonra ayı mars oldu 🐻🎲 #tavla #hayattakalma #meme",
+  "dunya": "orman",
+  "ambiyans": "orman",
+  "fps": 30,
+  "son_bekleme": 0.6,
+  "sahneler": [
+    {
+      "sure": 2.6,
+      "yazi": "Ormanda bir *ayıyla* karşılaştınız.",
+      "kart": { "etiket": "MESAFE", "deger": "6 m", "alt": "azalıyor", "renk": "kirmizi" },
+      "plan": "genis",
+      "olaylar": ["karsilasma"]
+    },
+    {
+      "sure": 2.2,
+      "yazi": "Herkes *koşun* der.",
+      "plan": "dayi_orta",
+      "olaylar": ["panik"]
+    },
+    {
+      "sure": 1.6,
+      "yazi": "Koşmayın.",
+      "plan": "dayi_yakin",
+      "olaylar": ["ciddi"]
+    },
+    {
+      "sure": 2.6,
+      "yazi": "Kendinizi *büyük* gösterin.",
+      "kart": { "etiket": "BOY", "deger": "1,70", "alt": "parmak ucunda 1,74", "renk": "gri" },
+      "plan": "dayi_alcak",
+      "olaylar": ["buyuk_gorun"]
+    },
+    {
+      "sure": 2.2,
+      "yazi": "Olmadı.",
+      "kart": { "etiket": "AYI", "deger": "2,40", "alt": "ayakta", "renk": "kirmizi" },
+      "plan": "ayi_alcak",
+      "olaylar": ["ayi_kalkar"],
+      "ses": "kukreme"
+    },
+    {
+      "sure": 2.6,
+      "yazi": "Cebinizden *tavlayı* çıkarın.",
+      "kart": { "etiket": "CEP", "deger": "tavla", "alt": "katlanır, ceviz", "renk": "gri" },
+      "plan": "kutuk_orta",
+      "olaylar": ["tavla_cikar"]
+    },
+    {
+      "sure": 2.6,
+      "yazi": "Ayıya *pul dizmeyi* öğretin.",
+      "plan": "tavla_ust",
+      "olaylar": ["pul_diz"]
+    },
+    {
+      "sure": 2.4,
+      "yazi": "Ayı *şeş beş* attı.",
+      "kart": { "etiket": "ZAR", "deger": "6 – 5", "alt": "şeş beş", "renk": "gri" },
+      "plan": "zar_yakin",
+      "olaylar": ["zar"],
+      "ses": "zar"
+    },
+    {
+      "sure": 2.8,
+      "yazi": "Üç oyun sonra ayı *mars* oldu.",
+      "kart": { "etiket": "SKOR", "deger": "3 – 0", "alt": "mars", "renk": "kirmizi" },
+      "plan": "ayi_yakin",
+      "olaylar": ["mars"],
+      "ses": "utanc"
+    },
+    {
+      "sure": 2.6,
+      "yazi": "Utandı. *Ormana* döndü.",
+      "plan": "ayi_gidis",
+      "olaylar": ["gidis"]
+    },
+    {
+      "sure": 2.8,
+      "yazi": "Tebrikler.",
+      "kart": { "etiket": "DURUM", "deger": "hayatta", "alt": "rövanş: yarın", "renk": "kirmizi" },
+      "plan": "final",
+      "olaylar": ["final"],
+      "ses": "tada"
+    }
+  ]
+}
