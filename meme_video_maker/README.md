@@ -9,6 +9,9 @@ Hazır senaryolar:
   çaydanlık çıkarır, çayı güneşte demler. Kokuyu alan gemi rotasını değiştirir.
 - **`ormanda_ayi`**: Ormanda ayıyla karşılaşan Dayı koşmaz, kendini büyük gösterir. Olmayınca
   tavlayı açar. Ayı şeş beş atar ama üç oyun sonra mars olur, utanıp ormana döner.
+- **`kira_zammi`**: Ev sahibi kirayı artırınca Dayı taşınmaz, izahsız bir şekilde penguen edinir.
+  Penguene kravat takıp kapıyı çalarlar, hiçbir şey söylemezler. Ev sahibi Antalya'ya taşınır,
+  yeni ev sahibi penguen olur. Kira: ayda 1 balık.
 
 ## Kurulum
 
@@ -54,9 +57,9 @@ GPU'lu bir bilgisayarda daha hızlıdır.
 }
 ```
 
-- **dunya**: sahne modülü (`src/dunyalar/<ad>.js`). Şu an `ada` ve `orman` var.
-- **ambiyans**: ortam sesi, `dalga` veya `orman` (rüzgâr ve kuş).
-- **ses**: sahne başında çalan efekt(ler): `duduk`, `kukreme`, `zar`, `tada`, `utanc`.
+- **dunya**: sahne modülü (`src/dunyalar/<ad>.js`). Şu an `ada`, `orman` ve `apartman` var.
+- **ambiyans**: ortam sesi: `dalga`, `orman` (rüzgâr ve kuş) veya `apartman` (oda uğultusu).
+- **ses**: sahne başında çalan efekt(ler): `duduk`, `kukreme`, `zar`, `tada`, `utanc`, `pop`, `kapi`.
 - **yazi**: altyazı. `*kelime*` italik vurgu olur.
 - **kart**: sol üst bilgi kartı (isteğe bağlı). `renk` değeri `kirmizi` ya da `gri` olabilir. Aynı kart
   art arda sahnelerde tekrar ederse yeniden animasyon yapmaz.
@@ -79,6 +82,8 @@ türeyip `yonet(t, sahne, p)` içinde pozları, aksesuarları ve kamerayı ayarl
 | `src/dunyalar/orman.js` | Orman dünyası: ayı, kütük, tavla, zarlar |
 | `src/ayi.js` | Low-poly boz ayı (dört ayak, ayakta, oturma, üzgün pozları) |
 | `src/orman_aksesuar.js` | Zemin, çam ağaçları, çalı, mantar, kütük, açılır tavla, zar |
+| `src/dunyalar/apartman.js` | Apartman dünyası: koridor, kapılar, penguen, ev sahibi |
+| `src/apartman_aksesuar.js` | Koridor, kapı, tabela/paspas yazıları, penguen, koli, balık, bavul, hasır şapka |
 | `src/karakter.js` | Low-poly Dayı (kasket, yuvarlak gözlük); renkleri değişebilir (kaptan da bundan) |
 | `src/aksesuar.js` | Ada, deniz, palmiye, iki katlı çaydanlık, buhar, ince belli bardak, gemi |
 | `src/overlay.js` | Altyazı ve bilgi kartı |

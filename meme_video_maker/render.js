@@ -74,7 +74,7 @@ if (kare !== null) {
 }
 
 // ---- ses: kodla üretilir. Ortam sesi (senaryo.ambiyans) + her sahne geçişinde "tık"
-// + sahnelerin "ses" alanındaki efektler (duduk, kukreme, zar, tada, utanc) ----
+// + sahnelerin "ses" alanındaki efektler (duduk, kukreme, zar, tada, utanc, pop, kapi) ----
 const zarf = (a, d, giris = 8, cikis = 4) =>
   `between(t,${a},${a + d})*min(1,max(0,t-${a})*${giris})*min(1,max(0,${a + d}-t)*${cikis})`;
 const tik = (c, f, g) => `between(t,${c},${c + 0.12})*exp(-max(0,t-${c})*45)*sin(2*PI*${f}*(t-${c}))*${g}`;
@@ -83,11 +83,14 @@ const EFEKT = {
   kukreme: b => `${zarf(b + 0.2, 1.4, 6, 3)}*(0.38*sin(2*PI*68*t+3*sin(2*PI*9*t))+0.22*sin(2*PI*102*t+2*sin(2*PI*13*t)))*(0.6+0.4*sin(2*PI*17*t))`,
   zar: b => [0, 0.09, 0.19, 0.26, 0.35, 0.41].map((o, i) => tik(b + 0.15 + o, i % 2 ? 1500 : 2400, 0.3)).join('+'),
   tada: b => `${zarf(b + 0.1, 0.16, 60, 20)}*0.25*sin(2*PI*523*t)+${zarf(b + 0.26, 0.7, 60, 2)}*0.28*(sin(2*PI*784*t)+0.3*sin(2*PI*1568*t))`,
+  pop: b => `${zarf(b + 0.05, 0.14, 80, 20)}*0.25*sin(2*PI*(300*(t-${b})+1800*(t-${b})*(t-${b})))`,
+  kapi: b => [0.3, 0.91, 1.52].map(o => `between(t,${b + o},${b + o + 0.15})*exp(-max(0,t-${b + o})*28)*(0.55*sin(2*PI*120*(t-${b + o}))+0.25*sin(2*PI*310*(t-${b + o})))`).join('+'),
   utanc: b => [392, 370, 349].map((f, i) => `${zarf(b + 0.2 + i * 0.38, 0.34, 30, 12)}*0.22*(sin(2*PI*${f}*t)+0.35*sin(2*PI*${2 * f}*t))`).join('+') +
     `+${zarf(b + 1.34, 1.0, 30, 2)}*0.22*(sin(2*PI*(330*t+1.2*sin(2*PI*6*t)))+0.35*sin(2*PI*(660*t+2.4*sin(2*PI*6*t))))`,
 };
 const AMBIYANS = {
   dalga: `anoisesrc=color=brown:amplitude=0.25:sample_rate=44100:duration=${sure},lowpass=f=500,volume='0.22+0.12*sin(2*PI*t/5.5)':eval=frame`,
+  apartman: `anoisesrc=color=brown:amplitude=0.08:sample_rate=44100:duration=${sure},lowpass=f=250`,
   orman: `anoisesrc=color=pink:amplitude=0.06:sample_rate=44100:duration=${sure},lowpass=f=900,volume='0.5+0.3*sin(2*PI*t/7)':eval=frame`,
 };
 // ormanda ara ara kuş cıvıltısı

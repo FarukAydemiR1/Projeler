@@ -116,6 +116,7 @@ export function karakterYap({
   };
   kok.kollar = kollar;
   kok.kafa = kafa;
+  kok.sapka = sapka;
   kok.poz();
   return kok;
 }

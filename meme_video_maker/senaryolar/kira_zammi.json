@@ -1,0 +1,86 @@
+{
+  "baslik": "Ev sahibi kirayı artırdı. Taşınmadık, penguen edindik.",
+  "aciklama": "Ev sahibi kirayı artırdı. Taşınmadık. Bir penguen edindik, kravat taktık, kapıyı çaldık. Hiçbir şey söylemedik. Şimdi kira 1 balık 🐧🐟 #kira #evsahibi #meme",
+  "dunya": "apartman",
+  "ambiyans": "apartman",
+  "fps": 30,
+  "son_bekleme": 0.6,
+  "sahneler": [
+    {
+      "sure": 2.6,
+      "yazi": "Ev sahibiniz kirayı *artırdı*.",
+      "kart": { "etiket": "KİRA", "deger": "+%300", "alt": "yine", "renk": "kirmizi" },
+      "plan": "koridor_genis",
+      "olaylar": ["mektup"]
+    },
+    {
+      "sure": 2.2,
+      "yazi": "Herkes *taşının* der.",
+      "plan": "dayi_orta",
+      "olaylar": ["koliler"]
+    },
+    {
+      "sure": 1.6,
+      "yazi": "Taşınmayın.",
+      "plan": "dayi_yakin",
+      "olaylar": ["ciddi"]
+    },
+    {
+      "sure": 2.4,
+      "yazi": "Bir *penguen* edinin.",
+      "kart": { "etiket": "PENGUEN", "deger": "1 adet", "alt": "nereden? bilinmiyor", "renk": "gri" },
+      "plan": "ikili",
+      "olaylar": ["penguen_gelir"],
+      "ses": "pop"
+    },
+    {
+      "sure": 2.2,
+      "yazi": "Penguene *kravat* takın.",
+      "plan": "penguen_yakin",
+      "olaylar": ["kravat"],
+      "ses": "pop"
+    },
+    {
+      "sure": 2.6,
+      "yazi": "Ev sahibinin kapısını çalın.",
+      "plan": "kapi",
+      "olaylar": ["kapi_cal"],
+      "ses": "kapi"
+    },
+    {
+      "sure": 3.0,
+      "yazi": "Hiçbir şey *söylemeyin*.",
+      "kart": { "etiket": "SÜRE", "deger": "4 saat", "alt": "göz teması", "renk": "gri" },
+      "plan": "bakisma",
+      "olaylar": ["bakisma"]
+    },
+    {
+      "sure": 2.6,
+      "yazi": "Ev sahibi *Antalya'ya* taşındı.",
+      "kart": { "etiket": "ADRES", "deger": "Antalya", "alt": "dönmeyecek", "renk": "kirmizi" },
+      "plan": "gidis",
+      "olaylar": ["antalya"]
+    },
+    {
+      "sure": 2.4,
+      "yazi": "Penguen artık *ev sahibi*.",
+      "plan": "tabela",
+      "olaylar": ["yeni_ev_sahibi"]
+    },
+    {
+      "sure": 2.4,
+      "yazi": "Kirayı *zamanında* ödeyin.",
+      "kart": { "etiket": "KİRA", "deger": "1 balık", "alt": "aylık, zam yok", "renk": "kirmizi" },
+      "plan": "odeme",
+      "olaylar": ["odeme"]
+    },
+    {
+      "sure": 2.6,
+      "yazi": "Tebrikler.",
+      "kart": { "etiket": "DURUM", "deger": "kiracı", "alt": "penguenin", "renk": "kirmizi" },
+      "plan": "final",
+      "olaylar": ["final"],
+      "ses": "tada"
+    }
+  ]
+}
